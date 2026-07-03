@@ -1,0 +1,138 @@
+<resources>
+    <!-- User-facing brand name (CLAUDE.md product name), distinct from the Gradle
+         project/package identifier. -->
+    <string name="app_name">Builder Network</string>
+    <string name="app_display_name">Builder Network</string>
+
+    <!-- Shared state includes -->
+    <string name="action_retry">Retry</string>
+    <string name="action_log_out">Log out</string>
+
+    <!-- Home placeholder (Home/Feed feature is out of scope for the auth module) -->
+    <string name="home_placeholder_title">You\'re in</string>
+    <string name="home_placeholder_message">The Home feed isn\'t built yet - this screen just confirms the auth flow completed successfully.</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Build Together. Launch Together.</string>
+    <string name="welcome_subtitle">Find teammates, join startups, participate in hackathons, build your future.</string>
+    <string name="action_login">Login</string>
+    <string name="action_create_account">Create Account</string>
+    <string name="action_continue_with_google">Continue with Google</string>
+    <string name="action_terms_of_service">Terms of Service</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+    <string name="footer_link_separator">·</string>
+    <string name="error_google_sign_in_unavailable">Google sign-in isn\'t available yet.</string>
+
+    <!-- Auth error messages - mapped from AuthErrorCode, never the raw server message -->
+    <string name="error_invalid_credentials">Incorrect email or password.</string>
+    <string name="error_account_unverified">Please verify your email before logging in.</string>
+    <string name="error_rate_limited">Too many attempts. Please try again later.</string>
+    <string name="error_invalid_code">Incorrect code. Please try again.</string>
+    <string name="error_code_expired">This code has expired. Request a new one.</string>
+    <string name="error_email_taken">An account with this email already exists.</string>
+    <string name="error_username_taken">That username is already taken.</string>
+    <string name="error_validation">Please check the highlighted fields and try again.</string>
+    <string name="error_network">Can\'t reach the server. Check your connection and try again.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+
+    <!-- Field-level validation (shown in TextInputLayout.error, not a Snackbar) -->
+    <string name="error_field_invalid_email">Enter a valid email address.</string>
+    <string name="error_field_invalid_password">Password must be 8-64 characters.</string>
+    <string name="error_field_required">This field is required.</string>
+    <string name="error_field_passwords_dont_match">Passwords don\'t match.</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to continue building.</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="action_remember_me">Remember me</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="action_dont_have_account_prefix">Don\'t have an account?</string>
+    <string name="action_register_inline">Register</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Join builders shipping hackathons and startups together.</string>
+    <string name="label_first_name">First name</string>
+    <string name="label_last_name">Last name</string>
+    <string name="label_username">Username</string>
+    <string name="label_country">Country</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="label_roles">I am a…</string>
+    <string name="action_create_account_submit">Create account</string>
+    <string name="action_terms_agreement_plain">I agree to the Terms of Service and Privacy Policy</string>
+    <string name="action_already_have_account_prefix">Already have an account?</string>
+    <string name="action_login_inline">Log in</string>
+
+    <string name="error_username_not_confirmed">Please wait for the username check to finish.</string>
+    <string name="error_select_at_least_one_role">Select at least one role.</string>
+    <string name="error_must_accept_terms">You must agree to the Terms and Privacy Policy.</string>
+
+    <string name="username_status_checking">Checking availability…</string>
+    <string name="username_status_available">Username is available</string>
+    <string name="username_status_taken">Username is already taken</string>
+    <string name="username_status_error">Couldn\'t check availability</string>
+
+    <string name="password_strength_weak">Weak</string>
+    <string name="password_strength_medium">Medium</string>
+    <string name="password_strength_strong">Strong</string>
+    <string name="password_strength_very_strong">Very strong</string>
+
+    <string-array name="role_options">
+        <item>Developer</item>
+        <item>Designer</item>
+        <item>Founder</item>
+        <item>Product Manager</item>
+        <item>Backend</item>
+        <item>Frontend</item>
+        <item>Android</item>
+        <item>iOS</item>
+        <item>QA</item>
+        <item>Marketing</item>
+        <item>Student</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Verify email -->
+    <string name="verify_title">Verify your email</string>
+    <string name="verify_subtitle">Enter the 6-digit code we sent to %1$s</string>
+    <string name="action_verify">Verify</string>
+    <string name="action_verified">Email verified!</string>
+    <string name="action_didnt_get_code">Didn\'t get a code?</string>
+    <string name="action_resend_code">Resend code</string>
+    <string name="action_resend_code_countdown">Resend in %1$ds</string>
+    <string name="action_change_email">Change email</string>
+    <string name="message_code_resent">A new code has been sent.</string>
+    <string name="action_resend_code_sending">Sending…</string>
+
+    <!-- Forgot password -->
+    <string name="forgot_password_email_title">Forgot password?</string>
+    <string name="forgot_password_email_subtitle">Enter your email and we\'ll send you a code to reset your password.</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_back_to_login">Back to login</string>
+    <string name="forgot_password_otp_title">Enter reset code</string>
+    <string name="forgot_password_otp_subtitle">Enter the 6-digit code we sent to %1$s</string>
+    <string name="forgot_password_new_password_title">Set a new password</string>
+    <string name="forgot_password_new_password_subtitle">Choose a strong password you haven\'t used before.</string>
+    <string name="action_reset_password">Reset password</string>
+    <string name="forgot_password_success_title">Password updated</string>
+    <string name="forgot_password_success_message">Your password has been successfully changed.</string>
+
+    <!-- Illustrative list - a real reference-data endpoint would back this in production -->
+    <string-array name="country_options">
+        <item>United States</item>
+        <item>United Kingdom</item>
+        <item>Canada</item>
+        <item>Germany</item>
+        <item>France</item>
+        <item>India</item>
+        <item>Australia</item>
+        <item>Brazil</item>
+        <item>Nigeria</item>
+        <item>Turkey</item>
+        <item>Japan</item>
+        <item>Singapore</item>
+        <item>Other</item>
+    </string-array>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew :app:assembleDebug --console=plain)",
+      "Bash(./gradlew :app:tasks --console=plain)"
+    ]
+  }
+}

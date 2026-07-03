@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <!--
+    Scope note: "Home" is outside this auth module. homeFragment is a minimal placeholder
+    (confirms a session exists, offers logout) so Splash/Login/Verify have a real, testable
+    destination to land on instead of a dangling reference. Replace it wholesale once the
+    Home/Feed feature is built - nothing else in this graph depends on its internals.
+
+    "Change Email" links (Verify -> Register, ForgotPasswordOtp -> ForgotPasswordEmail) are
+    implemented as a plain findNavController().popBackStack() in code rather than a nav
+    action: the destination fragment's own ViewModel already retains the email the user typed,
+    so no data needs to travel backward through Safe Args.
+    -->
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.splash.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splashFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splashFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.welcome.WelcomeFragment"
+        android:label="Welcome"
+        tools:layout="@layout/fragment_welcome">
+        <action
+            android:id="@+id/action_welcomeFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_welcomeFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.login.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_forgotPasswordEmailFragment"
+            app:destination="@id/forgotPasswordEmailFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.register.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_verifyFragment"
+            app:destination="@id/verifyFragment" />
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/verifyFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.verify.VerifyFragment"
+        android:label="Verify Email"
+        tools:layout="@layout/fragment_verify">
+        <argument android:name="email" app:argType="string" />
+        <action
+            android:id="@+id/action_verifyFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordEmailFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.forgotpassword.ForgotPasswordEmailFragment"
+        android:label="Forgot Password"
+        tools:layout="@layout/fragment_forgot_password_email">
+        <action
+            android:id="@+id/action_forgotPasswordEmailFragment_to_forgotPasswordOtpFragment"
+            app:destination="@id/forgotPasswordOtpFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordOtpFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.forgotpassword.ForgotPasswordOtpFragment"
+        android:label="Verify Code"
+        tools:layout="@layout/fragment_forgot_password_otp">
+        <argument android:name="email" app:argType="string" />
+        <action
+            android:id="@+id/action_forgotPasswordOtpFragment_to_forgotPasswordNewPasswordFragment"
+            app:destination="@id/forgotPasswordNewPasswordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordNewPasswordFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.forgotpassword.ForgotPasswordNewPasswordFragment"
+        android:label="New Password"
+        tools:layout="@layout/fragment_forgot_password_new_password">
+        <argument android:name="email" app:argType="string" />
+        <!-- The 6-digit code the user entered in step (b). It is not itself a verified server
+             token - /reset-password re-validates {email, code, newPassword} together server
+             side (see CLAUDE.md API contract, which has no separate verify-reset-code
+             endpoint). Treated as short-lived: never persisted, only carried through Safe Args. -->
+        <argument android:name="resetCode" app:argType="string" />
+        <action
+            android:id="@+id/action_forgotPasswordNewPasswordFragment_to_forgotPasswordSuccessFragment"
+            app:destination="@id/forgotPasswordSuccessFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordSuccessFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.auth.forgotpassword.ForgotPasswordSuccessFragment"
+        android:label="Password Updated"
+        tools:layout="@layout/fragment_forgot_password_success">
+        <!-- Pop-only action: removes the entire forgot-password sub-flow and lands back on the
+             existing loginFragment instance already on the back stack - no new Login instance
+             is created. -->
+        <action
+            android:id="@+id/action_forgotPasswordSuccessFragment_to_loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.materialdesign.lumity_app_android.presentation.home.HomePlaceholderFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home_placeholder">
+        <action
+            android:id="@+id/action_homeFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>

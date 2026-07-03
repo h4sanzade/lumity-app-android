@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing - reused everywhere, no screen-local magic margin numbers. -->
+    <dimen name="spacing_horizontal">24dp</dimen>
+    <dimen name="spacing_vertical">20dp</dimen>
+    <dimen name="spacing_section_gap">32dp</dimen>
+    <dimen name="spacing_card_padding">20dp</dimen>
+
+    <!-- Smaller increments derived from the base spacing scale, used for internal
+         component spacing (e.g. gap between a field and its helper text). -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+
+    <!-- Corner radius -->
+    <dimen name="radius_button">16dp</dimen>
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_input">16dp</dimen>
+    <dimen name="radius_bottom_sheet">28dp</dimen>
+
+    <!-- Component sizing -->
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="otp_cell_size">48dp</dimen>
+    <dimen name="button_progress_indicator_size">20dp</dimen>
+</resources>

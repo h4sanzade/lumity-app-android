@@ -1,0 +1,31 @@
+build:
+  maxIssues: 0
+
+style:
+  MagicNumber:
+    active: true
+    ignorePropertyDeclaration: true
+    ignoreLocalVariableDeclaration: true
+  ForbiddenComment:
+    active: false
+
+comments:
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+
+naming:
+  FunctionNaming:
+    active: true
+  # The project's package (com.materialdesign.lumity_app_android) predates this config and
+  # contains an underscore; renaming it now is an applicationId-wide change out of scope here.
+  PackageNaming:
+    active: false
+
+complexity:
+  LongParameterList:
+    functionThreshold: 7
+    constructorThreshold: 8
+  TooManyFunctions:
+    active: false

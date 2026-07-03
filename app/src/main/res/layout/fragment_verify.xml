@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <ScrollView
+        android:id="@+id/verifyContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="@dimen/spacing_horizontal"
+            android:paddingVertical="@dimen/spacing_section_gap">
+
+            <ImageView
+                android:id="@+id/verifyIllustration"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_verify_email"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/verifyTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_section_gap"
+                android:gravity="center"
+                android:text="@string/verify_title"
+                android:textAppearance="@style/TextAppearance.Lumity.Heading"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/verifyIllustration" />
+
+            <TextView
+                android:id="@+id/verifySubtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.Lumity.Body"
+                android:textColor="@color/text_secondary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/verifyTitle"
+                tools:text="Enter the 6-digit code we sent to jane@example.com" />
+
+            <com.materialdesign.lumity_app_android.core.ui.OtpInputView
+                android:id="@+id/otpInputView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_section_gap"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/verifySubtitle" />
+
+            <LinearLayout
+                android:id="@+id/resendRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/otpInputView">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_didnt_get_code"
+                    android:textAppearance="@style/TextAppearance.Lumity.Caption" />
+
+                <TextView
+                    android:id="@+id/resendLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/spacing_sm"
+                    android:textAppearance="@style/TextAppearance.Lumity.Caption"
+                    android:textColor="@color/primary"
+                    tools:text="@string/action_resend_code" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/verifyButton"
+                style="@style/Widget.Lumity.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_section_gap"
+                android:enabled="false"
+                android:text="@string/action_verify"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/resendRow" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/verifyProgressIndicator"
+                android:layout_width="@dimen/button_progress_indicator_size"
+                android:layout_height="@dimen/button_progress_indicator_size"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/text_primary"
+                app:layout_constraintBottom_toBottomOf="@id/verifyButton"
+                app:layout_constraintEnd_toEndOf="@id/verifyButton"
+                app:layout_constraintStart_toStartOf="@id/verifyButton"
+                app:layout_constraintTop_toTopOf="@id/verifyButton"
+                app:trackThickness="3dp" />
+
+            <TextView
+                android:id="@+id/changeEmailLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:padding="@dimen/spacing_sm"
+                android:text="@string/action_change_email"
+                android:textAppearance="@style/TextAppearance.Lumity.Caption"
+                android:textColor="@color/text_secondary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/verifyButton" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/verifySuccessOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/successCheckmark"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:alpha="0"
+            android:contentDescription="@null"
+            android:scaleX="0.5"
+            android:scaleY="0.5"
+            android:src="@drawable/ic_check_circle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:text="@string/action_verified"
+            android:textAppearance="@style/TextAppearance.Lumity.Title" />
+
+    </LinearLayout>
+
+</FrameLayout>

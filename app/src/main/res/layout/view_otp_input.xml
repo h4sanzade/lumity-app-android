@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- otpCellContainer and otpHiddenInput deliberately overlap: the hidden EditText is the
+         only real input target (so paste/typing/IME all funnel through one text buffer), and
+         the cell row is purely a rendering of that buffer's characters. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height">
+
+        <LinearLayout
+            android:id="@+id/otpCellContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:gravity="center"
+            android:orientation="horizontal" />
+
+        <EditText
+            android:id="@+id/otpHiddenInput"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:cursorVisible="false"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="yes"
+            android:inputType="number"
+            android:singleLine="true"
+            android:textColor="@android:color/transparent"
+            android:textCursorDrawable="@null"
+            android:textSize="1sp"
+            tools:ignore="LabelFor,Autofill" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/otpErrorText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.Lumity.Caption"
+        android:textColor="@color/danger"
+        android:visibility="gone"
+        tools:text="Incorrect code. Please try again."
+        tools:visibility="visible" />
+
+</LinearLayout>
