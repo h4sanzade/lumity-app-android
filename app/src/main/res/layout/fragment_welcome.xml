@@ -43,6 +43,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/welcomeTitle" />
 
+    <!-- loginButton -> createAccountButton -> googleButton -> footerLinks form a single
+         packed vertical chain. The head (loginButton) is anchored to the subtitle and the
+         tail (footerLinks) to the parent bottom, with the whole cluster biased downward so
+         it sits near the bottom of the screen without any views overlapping. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/loginButton"
         style="@style/Widget.Lumity.Button.Primary"
@@ -52,6 +56,8 @@
         app:layout_constraintBottom_toTopOf="@id/createAccountButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/welcomeSubtitle"
+        app:layout_constraintVertical_bias="1.0"
         app:layout_constraintVertical_chainStyle="packed" />
 
     <com.google.android.material.button.MaterialButton

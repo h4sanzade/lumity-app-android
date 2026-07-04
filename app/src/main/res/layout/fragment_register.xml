@@ -280,7 +280,7 @@
                 android:layout_height="@dimen/button_progress_indicator_size"
                 android:indeterminate="true"
                 android:visibility="gone"
-                app:indicatorColor="@color/text_primary"
+                app:indicatorColor="@color/white"
                 app:layout_constraintBottom_toBottomOf="@id/registerButton"
                 app:layout_constraintEnd_toEndOf="@id/registerButton"
                 app:layout_constraintStart_toStartOf="@id/registerButton"

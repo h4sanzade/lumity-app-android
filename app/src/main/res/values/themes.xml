@@ -1,24 +1,24 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- App is dark-mode-first by design (see CLAUDE.md / auth spec): the palette in colors.xml
-         has no light counterpart, so the theme forces dark rather than following system
-         DayNight, and there is no values-night override. -->
-    <style name="Base.Theme.Lumityappandroid" parent="Theme.Material3.Dark.NoActionBar">
+    <!-- App is light-mode by design: a warm sage-white base (#F9FAF6) with a cool indigo
+         accent. The palette in colors.xml has a single light counterpart, so the theme forces
+         light rather than following system DayNight, and there is no values-night override. -->
+    <style name="Base.Theme.Lumityappandroid" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary_hover</item>
-        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorSecondary">@color/primary</item>
-        <item name="colorOnSecondary">@color/text_primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
         <item name="colorSurface">@color/card</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="android:colorBackground">@color/background</item>
         <item name="colorOnBackground">@color/text_primary</item>
         <item name="colorError">@color/danger</item>
-        <item name="colorOnError">@color/text_primary</item>
+        <item name="colorOnError">@color/on_primary</item>
         <item name="colorOutline">@color/border</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
         <item name="android:statusBarColor">@color/background</item>
         <item name="android:navigationBarColor">@color/background</item>
 
@@ -129,18 +129,20 @@
         <item name="android:textAppearance">@style/TextAppearance.Lumity.Button</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Lumity.Button</item>
         <item name="backgroundTint">@color/button_primary_background</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="rippleColor">@color/primary_hover</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+        <item name="rippleColor">@color/on_primary</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style name="Widget.Lumity.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">@dimen/button_height</item>
         <item name="android:textAppearance">@style/TextAppearance.Lumity.Button</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Lumity.Button</item>
-        <item name="strokeColor">@color/border</item>
-        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/border_strong</item>
+        <item name="strokeWidth">1.5dp</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="rippleColor">@color/border</item>
+        <item name="rippleColor">@color/primary_soft</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style name="Widget.Lumity.Button.Outlined.Accent" parent="Widget.Lumity.Button.Secondary">
@@ -160,7 +162,7 @@
         <item name="boxStrokeColor">@color/input_stroke_color</item>
         <item name="boxBackgroundColor">@color/input_background</item>
         <item name="hintTextColor">@color/text_secondary</item>
-        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
         <item name="errorTextColor">@color/danger</item>
         <item name="errorIconTint">@color/danger</item>
         <item name="endIconTint">@color/text_secondary</item>
@@ -172,7 +174,7 @@
         <item name="boxStrokeColor">@color/input_stroke_color</item>
         <item name="boxBackgroundColor">@color/input_background</item>
         <item name="hintTextColor">@color/text_secondary</item>
-        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
         <item name="endIconTint">@color/text_secondary</item>
     </style>
 

@@ -3,19 +3,39 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Design system palette - dark-mode-first, identical across every auth screen.
-         Reference these via @color (or the theme attrs in themes.xml) - never hardcode
-         a hex value in a layout or in code. -->
-    <color name="primary">#4F46E5</color>
-    <color name="primary_hover">#4338CA</color>
-    <color name="success">#22C55E</color>
-    <color name="danger">#EF4444</color>
-    <color name="warning">#F59E0B</color>
-    <color name="background">#09090B</color>
-    <color name="card">#18181B</color>
-    <color name="border">#27272A</color>
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#A1A1AA</color>
-    <color name="input_background">#27272A</color>
-    <color name="divider">#3F3F46</color>
+    <!-- ============================================================================
+         Lumity design system palette — LIGHT theme.
+         Warm sage-white base (#F9FAF6) paired with a cool indigo accent. Every value is
+         tuned for WCAG AA contrast against the surfaces it actually sits on. Reference
+         these via @color (or the theme attrs in themes.xml) — never hardcode a hex in a
+         layout or in code.
+         ============================================================================ -->
+
+    <!-- Brand accent (indigo). Cool accent on the warm neutral base. -->
+    <color name="primary">#4F46E5</color>          <!-- Indigo 600 - primary actions, links -->
+    <color name="primary_hover">#4338CA</color>    <!-- Indigo 700 - pressed / hover -->
+    <color name="primary_soft">#EEEDFD</color>     <!-- Indigo 50  - subtle tinted fills -->
+    <color name="on_primary">#FFFFFF</color>       <!-- text / icons on top of primary, error, checked chips -->
+
+    <!-- Semantic (deepened so small text + strokes stay AA on white). -->
+    <color name="success">#16A34A</color>
+    <color name="danger">#DC2626</color>
+    <color name="warning">#D97706</color>
+
+    <!-- Surfaces - warm, low-chroma greys derived from the sage base. -->
+    <color name="background">#F9FAF6</color>       <!-- app background -->
+    <color name="card">#FFFFFF</color>             <!-- elevated cards / sheets -->
+    <color name="input_background">#FFFFFF</color> <!-- text fields, otp cells, skeletons -->
+    <color name="border">#E3E6DF</color>           <!-- default hairline / input stroke -->
+    <color name="border_strong">#CFD3CA</color>    <!-- emphasised divider -->
+    <color name="divider">#ECEEE8</color>
+
+    <!-- Text - warm near-neutrals. primary ~15:1, secondary ~6:1, hint ~3.4:1 on background. -->
+    <color name="text_primary">#1B1C18</color>
+    <color name="text_secondary">#56594F</color>
+    <color name="text_hint">#83867C</color>
+
+    <!-- Disabled control states (filled buttons). -->
+    <color name="button_disabled_bg">#E7E9E2</color>
+    <color name="button_disabled_text">#A3A69C</color>
 </resources>
